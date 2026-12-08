@@ -4,8 +4,15 @@
 </div>
 <div class="wrap post-index">
   <ul class="tag-cloud">
-  {{- range .Data.Terms.ByCount }}
-    <li><a class="pill" href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }} · {{ .Count }}</a></li>
+  {{- $terms := slice }}
+  {{- range .Data.Terms.Alphabetical }}
+    {{- $term := .Page }}
+    {{- with partial "published-pages.html" .Pages }}
+      {{- $terms = $terms | append (dict "page" $term "count" (len .)) }}
+    {{- end }}
+  {{- end }}
+  {{- range sort $terms "count" "desc" }}
+    <li><a class="pill" href="{{ .page.RelPermalink }}">{{ .page.LinkTitle }} · {{ .count }}</a></li>
   {{- end }}
   </ul>
 </div>

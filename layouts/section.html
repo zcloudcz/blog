@@ -3,7 +3,7 @@
   <div class="wrap post-index list-head"><h1>{{ .Title }}</h1></div>
 </div>
 <div class="wrap post-index">
-  {{- $pager := .Paginate .Pages -}}
+  {{- $pager := .Paginate (partial "published-pages.html" .Pages) -}}
   {{ partial "post-list.html" $pager }}
 </div>
 {{ end }}

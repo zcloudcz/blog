@@ -4,8 +4,8 @@ defaultContentLanguage = "cs"
 defaultContentLanguageInSubdir = false
 enableRobotsTXT = true
 capitalizeListTitles = false
-# Posts dated in the future stay unpublished until a scheduled build picks them up.
-buildFuture = false
+# Build scheduled posts for direct previews.
+buildFuture = true
 buildDrafts = false
 
 [pagination]

@@ -1,5 +1,5 @@
 {{- /* llms.txt (https://llmstxt.org): plain-text map of the blog for AI assistants. */ -}}
-{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $posts := where (partial "published-pages.html" site.RegularPages) "Section" "posts" -}}
 # {{ site.Title }}
 
 > {{ site.Params.headline }}. {{ site.Params.description }}

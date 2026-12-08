@@ -2,7 +2,13 @@
 <article class="post">
   <div class="wrap">
     <header class="post-head">
+      {{- $preview := gt .Date now }}
+      {{- if $preview }}
+      <p class="pill">{{ i18n "previewNotice" (.Date | time.Format ":date_long") }}</p>
+      {{- end }}
+      {{- if not $preview }}
       {{- with .GetTerms "tags" }}<div class="pills">{{ range . }}<a class="pill" href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</div>{{ end }}
+      {{- end }}
       <h1 data-pagefind-meta="title">{{ .Title }}</h1>
       {{- with .Description }}<p class="lead">{{ . }}</p>{{ end }}
       <p class="meta">
@@ -12,7 +18,7 @@
       </p>
     </header>
     <figure class="hero">{{ partial "cover.html" (dict "page" . "eager" true "sizes" "(max-width: 1088px) 100vw, 1040px") }}</figure>
-    <div class="content" data-pagefind-body>
+    <div class="content"{{ if not $preview }} data-pagefind-body{{ end }}>
       {{ .Content }}
     </div>
     {{- with .Params.tags }}
@@ -29,7 +35,7 @@
     </footer>
   </div>
 </article>
-{{- $related := first 3 (site.RegularPages.Related .) -}}
+{{- $related := first 3 ((partial "published-pages.html" site.RegularPages).Related .) -}}
 {{- with $related }}
 <section class="related">
   <div class="wrap">

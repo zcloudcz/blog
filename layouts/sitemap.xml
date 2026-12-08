@@ -1,0 +1,40 @@
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  {{- $published := partial "published-pages.html" site.RegularPages }}
+  {{- range where .Pages "Sitemap.Disable" "ne" true }}
+    {{- $term := eq .Kind "term" }}
+    {{- if and .Permalink (or (in $published .) (and $term (partial "published-pages.html" .Pages)) (and (not .IsPage) (not $term))) }}
+      {{- $lastmod := .Lastmod }}
+      {{- if or .IsHome (eq .Kind "taxonomy") .IsSection $term }}
+        {{- $pages := $published }}
+        {{- if or .IsSection $term }}
+          {{- $pages = partial "published-pages.html" .RegularPages }}
+        {{- end }}
+        {{- $lastmod = time.AsTime "0001-01-01T00:00:00Z" }}
+        {{- range first 1 $pages.ByLastmod.Reverse }}
+          {{- $lastmod = .Lastmod }}
+        {{- end }}
+      {{- end }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not $lastmod.IsZero }}
+    <lastmod>{{ $lastmod.Format "2006-01-02T15:04:05-07:00" }}</lastmod>
+    {{- end }}
+    {{- with .Sitemap.ChangeFreq }}
+    <changefreq>{{ . }}</changefreq>
+    {{- end }}
+    {{- if ge .Sitemap.Priority 0.0 }}
+    <priority>{{ .Sitemap.Priority }}</priority>
+    {{- end }}
+    {{- if .IsTranslated }}
+      {{- range .AllTranslations }}
+        {{- if or (and .IsPage (partial "published-pages.html" (slice .))) (and (not .IsPage) (ne .Kind "term")) (and (eq .Kind "term") (partial "published-pages.html" .Pages)) }}
+    <xhtml:link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}" />
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  </url>
+    {{- end }}
+  {{- end }}
+</urlset>
