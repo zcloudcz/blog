@@ -1,5 +1,5 @@
 {{ define "main" }}
-<div class="wrap">
+<div class="wrap post-index">
   {{- $posts := where site.RegularPages "Section" "posts" -}}
   {{- $pager := .Paginate $posts -}}
   {{- if eq $pager.PageNumber 1 }}
@@ -11,15 +11,6 @@
   {{- else }}
   <div class="list-head"><h1>{{ i18n "posts" }} <span class="muted">· {{ i18n "page" }} {{ $pager.PageNumber }}</span></h1></div>
   {{- end }}
-  {{- $items := $pager.Pages -}}
-  {{- if and (eq $pager.PageNumber 1) (gt (len $items) 0) }}
-    {{ partial "card.html" (dict "page" (index $items 0) "featured" true) }}
-    {{- $items = after 1 $items -}}
-  {{- end }}
-  <div class="grid">
-    {{- range $items }}{{ partial "card.html" (dict "page" .) }}{{ end }}
-  </div>
-  {{- if not $pager.Pages }}<p class="empty">{{ i18n "noPosts" }}</p>{{ end }}
-  {{ partial "pager.html" $pager }}
+  {{ partial "post-list.html" $pager }}
 </div>
 {{ end }}

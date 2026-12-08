@@ -14,9 +14,9 @@ const postsDir = join(root, "content", "posts");
 const iconDir = join(here, "node_modules", "lucide-static", "icons");
 const W = 1200, H = 630;
 
-// Light pastel backgrounds with one saturated accent each. Teal is the zcloud.cz brand.
+// Light pastel backgrounds with one saturated accent each. Navy is the zcloud.cz brand.
 const PALETTES = {
-  teal:   { bg1: "#eef8f7", bg2: "#d9efec", blob: ["#9fd8d0", "#c6ebe6", "#7cc6bd"], ink: "#0b5d68" },
+  navy:   { bg1: "#f4f7fb", bg2: "#e4ebf5", blob: ["#c4d4e8", "#e4ebf5", "#9ab5d8"], ink: "#1e5aa8" },
   indigo: { bg1: "#f1f2fd", bg2: "#e0e3fa", blob: ["#b9c0f3", "#d7dbf8", "#9ea8ee"], ink: "#3b3f9e" },
   amber:  { bg1: "#fff8ec", bg2: "#fdebc9", blob: ["#f8d08a", "#fbe2b3", "#f3b95c"], ink: "#9a5a05" },
   violet: { bg1: "#f7f1fd", bg2: "#ebdffa", blob: ["#d2b8f3", "#e6d7f8", "#bb97ec"], ink: "#5e2c9e" },
@@ -32,9 +32,9 @@ const TAG_STYLE = [
   ["costs", "amber", ["coins", "brain-circuit", "bot"]],
   ["dotnet", "violet", ["code-xml", "workflow", "sparkles"]],
   ["privacy", "sky", ["file-stack", "lock-keyhole", "globe"]],
-  ["github-pages", "green", ["globe", "workflow", "bot"]],
+  ["github-pages", "sky", ["globe", "workflow", "bot"]],
   ["future-of-work", "rose", ["users", "brain-circuit", "sparkles"]],
-  ["ai-agents", "teal", ["bot", "workflow", "sparkles"]],
+  ["ai-agents", "navy", ["bot", "workflow", "sparkles"]],
 ];
 
 function frontMatter(text) {
@@ -100,7 +100,7 @@ function render(slug, fm) {
   ${card(s2[0], s2[1], 130, icons[2], p.ink, 3.4)}
   ${card(mx, my, 300, icons[0], p.ink, 5.5)}
   <g transform="translate(978 486)">
-    <rect width="150" height="72" rx="20" fill="#003840"/>
+    <rect width="150" height="72" rx="20" fill="#1e5aa8"/>
     <image x="24" y="12" width="102" height="48" preserveAspectRatio="xMidYMid meet" xlink:href="data:image/png;base64,${logo}"/>
   </g>
 </svg>`;

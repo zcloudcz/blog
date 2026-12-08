@@ -1,0 +1,25 @@
+{{- with .Pages }}
+<ul class="post-list" role="list">
+  {{- range . }}
+  {{- $titleID := printf "post-%s" (md5 .RelPermalink) }}
+  <li>
+    <a class="post-row" href="{{ .RelPermalink }}" aria-labelledby="{{ $titleID }}">
+      <p class="meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+        <span class="meta-item"><span class="dot" aria-hidden="true"></span>{{ .ReadingTime }} {{ i18n "minRead" }}</span>
+        {{- range first 1 (.GetTerms "tags") }}
+        <span class="meta-item"><span class="dot" aria-hidden="true"></span>{{ .LinkTitle }}</span>
+        {{- end }}
+      </p>
+      <h2 id="{{ $titleID }}">{{ .Title }}</h2>
+      {{- with .Description | default .Summary }}
+      <p class="excerpt">{{ . | plainify }}</p>
+      {{- end }}
+    </a>
+  </li>
+  {{- end }}
+</ul>
+{{- else }}
+<p class="empty">{{ i18n "noPosts" }}</p>
+{{- end }}
+{{ partial "pager.html" . }}

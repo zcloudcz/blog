@@ -1,10 +1,7 @@
 {{ define "main" }}
-<div class="wrap">
+<div class="wrap post-index">
   <div class="list-head"><span class="eyebrow">{{ i18n "taggedWith" }}</span><h1>{{ .Title }}</h1></div>
   {{- $pager := .Paginate .Pages -}}
-  <div class="grid">
-    {{- range $pager.Pages }}{{ partial "card.html" (dict "page" .) }}{{ end }}
-  </div>
-  {{ partial "pager.html" $pager }}
+  {{ partial "post-list.html" $pager }}
 </div>
 {{ end }}
