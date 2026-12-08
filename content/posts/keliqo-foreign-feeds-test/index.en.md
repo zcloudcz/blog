@@ -55,6 +55,6 @@ That helps any search, not just mine.
 
 A better index doesn't fix everything. A complete feed and more careful filters do more. A model that turns a question into a filter can hide the right product just as reliably as an empty field in the feed.
 
-The test has limits. It is my own test, not an independent study. The questions came from the catalog data, not from real shoppers. A model gave the verdicts, and we went through disputed cases by hand. Two runs gave the same verdict for 147 of 158 scenarios, but the same three items only 61 % of the time. Another product range may score differently.
+The test has limits. It is my own test, not an independent study. The questions came from the catalog data, not from real shoppers. An AI model gave the verdicts, not a person. Two runs gave the same verdict for 147 of 158 scenarios, but the same three items only 61 % of the time. Another product range may score differently.
 
 All the numbers, the breakdown by question type and the control run are in the article [Why shoppers cannot find products in an online store](https://keliqo.com/en/blog/why-shoppers-cannot-find-products/). Keliqo lives at [keliqo.com](https://keliqo.com), and you can try it on your own website at [app.keliqo.com/vyzkouset](https://app.keliqo.com/vyzkouset). The Free plan includes 100 conversations a month.

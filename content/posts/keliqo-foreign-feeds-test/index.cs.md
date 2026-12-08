@@ -55,6 +55,6 @@ Tohle pomůže každému vyhledávání, nejen mému.
 
 Lepší index nepomůže všude. Víc pomůže úplný feed a opatrnější filtry. Model, který převádí dotaz na filtr, umí správné zboží schovat stejně spolehlivě jako prázdné pole ve feedu.
 
-Test má limity. Je to můj vlastní test, ne nezávislé měření. Dotazy vznikly podle dat v katalogu, ne od skutečných zákazníků. Verdikty dal model, sporné případy jsme prošli ručně. Dva běhy daly stejný verdikt u 147 ze 158 scénářů, ale stejné tři položky jen v 61 %. Jiný sortiment může dopadnout jinak.
+Test má limity. Je to můj vlastní test, ne nezávislé měření. Dotazy vznikly podle dat v katalogu, ne od skutečných zákazníků. Verdikty dal AI model, ne člověk. Dva běhy daly stejný verdikt u 147 ze 158 scénářů, ale stejné tři položky jen v 61 %. Jiný sortiment může dopadnout jinak.
 
 Všechna čísla, rozpad podle typu dotazu a kontrolní běh najdete v článku [Proč zákazníci na e-shopu nenajdou zboží](https://keliqo.com/cs/blog/proc-zakaznici-nenajdou-zbozi/). Keliqo je na [keliqo.com](https://keliqo.com) a na vlastním webu ho vyzkoušíte na [app.keliqo.com/vyzkouset](https://app.keliqo.com/vyzkouset). Tarif Free má 100 konverzací měsíčně.
