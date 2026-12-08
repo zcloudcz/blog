@@ -27,7 +27,6 @@ const PALETTES = {
 // First matching tag decides palette and default icons.
 const TAG_STYLE = [
   ["ai-security", "indigo", ["shield-check", "lock-keyhole", "bot"]],
-  ["agentwall", "indigo", ["shield-check", "lock-keyhole", "bot"]],
   ["code-review", "amber", ["git-pull-request-arrow", "bug", "bot"]],
   ["costs", "amber", ["coins", "brain-circuit", "bot"]],
   ["dotnet", "violet", ["code-xml", "workflow", "sparkles"]],
