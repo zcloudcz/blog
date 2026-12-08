@@ -1,0 +1,15 @@
+{{- $src := .Get "src" -}}
+{{- $mobile := .Get "mobile" -}}
+{{- $alt := .Get "alt" -}}
+{{- with .Page.Resources.Get $src -}}
+<figure class="picture">
+  <a href="{{ .RelPermalink }}">
+    <picture>
+      {{- with $.Page.Resources.Get $mobile }}
+      <source media="(max-width: 640px)" srcset="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}">
+      {{- end }}
+      <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy">
+    </picture>
+  </a>
+</figure>
+{{- end -}}

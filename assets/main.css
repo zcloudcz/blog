@@ -322,3 +322,5 @@ body:has(.post-index-band) .site-footer { background: linear-gradient(var(--acce
 /* GenericOutput */ .chroma .go { color:#1f2328 }
 /* GenericUnderline */ .chroma .gl { text-decoration:underline }
 /* TextWhitespace */ .chroma .w { color:#fff }
+.content figure.picture { margin: 2rem 0; }
+.content figure.picture img { width: 100%; border-radius: var(--radius-sm); box-shadow: 0 8px 28px rgba(11, 37, 69, .08); }
