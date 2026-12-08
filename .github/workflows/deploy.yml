@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
-  # Daily rebuild publishes posts whose date has arrived (buildFuture = false).
+  # Daily rebuild publishes posts whose date has arrived.
   schedule:
     - cron: "0 5 * * *"
   workflow_dispatch:
@@ -40,7 +40,7 @@ jobs:
       - name: Build site
         env:
           TZ: Europe/Prague
-        run: hugo --minify --gc
+        run: python3 scripts/build-site.py
       - name: Build search index
         run: npx --yes "pagefind@${PAGEFIND_VERSION}" --site public
       - name: Check output for em dash

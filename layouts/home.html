@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $posts := where (partial "published-pages.html" site.RegularPages) "Section" "posts" -}}
 {{- $pager := .Paginate $posts -}}
 <div class="post-index-band">
   {{- if eq $pager.PageNumber 1 }}

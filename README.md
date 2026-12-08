@@ -48,9 +48,18 @@ Rules (enforced by `node scripts/check-content.mjs` in CI):
 - `title`, `date`, `description`, `tags` present, description max 170 chars
 - no em dash (U+2014) anywhere: use comma, colon or period
 
-A future `date` = scheduled post: merged now, published by the daily build on that day.
-
 Editorial workflow for the AI agent (topics, approval, LinkedIn): see `editorial/WRITING-GUIDE.md`, `editorial/backlog.md` and `editorial/linkedin-plan.md`.
+
+## Plánované články a náhled
+
+Článek s budoucím `date` je po nasazení dostupný přes přímý odkaz. Použij název složky v `content/posts/` jako `<slug>`.
+
+- Česky `https://blog.zcloud.cz/preview/<slug>/`
+- Anglicky `https://blog.zcloud.cz/en/preview/<slug>/`
+
+Náhled zobrazuje datum vydání a má pokyn `noindex, nofollow`. Do vydání se článek neobjeví ve výpisech, štítcích, RSS, mapě webu, `llms.txt` ani ve vyhledávání. Odkaz může otevřít kdokoli, kdo ho zná.
+
+Datum vyhodnocuje `scripts/build-site.py` podle údajů z Huga. Pro sestavení vytvoří dočasnou konfiguraci s URL a aliasy pro oba jazyky, protože Hugo neumí podmínit adresu v cascade datem. Čas sestavení je stejný pro volbu adresy i šablony. Při prvním nasazení v čase `date` nebo později, obvykle po denním sestavení v 05:00 UTC, článek přejde na běžnou adresu a původní odkaz přesměruje na vydaný článek.
 
 ## GEO a SEO (povinné)
 
@@ -80,7 +89,7 @@ A hand-made or AI image works too: save it as `cover.png` at 1200x630. Hugo make
 
 ```bash
 node scripts/check-content.mjs
-hugo server --buildFuture        # live preview, search not available
-# full build with search:
-hugo --minify --gc && npx pagefind@1.6.0 --site public && python3 -m http.server -d public 8080
+TZ=Europe/Prague python3 scripts/build-site.py
+npx --yes pagefind@1.6.0 --site public
+python3 -m http.server -d public 8080
 ```

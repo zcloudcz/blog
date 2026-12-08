@@ -3,6 +3,9 @@
 {{- $image := site.Params.defaultImage -}}
 {{- with .Resources.GetMatch (.Params.image | default "cover.*") }}{{ $image = .Permalink }}{{ end -}}
 <meta charset="utf-8">
+{{- if and .IsPage (gt .Date now) }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
@@ -38,6 +41,8 @@
 <meta property="article:tag" content="{{ . }}">
 {{- end }}
 {{- end }}
+{{- if or (not .IsPage) (partial "published-pages.html" (slice .)) }}
 {{ partial "jsonld.html" (dict "page" . "desc" $desc "image" $image) }}
+{{- end }}
 {{- $css := resources.Get "main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
