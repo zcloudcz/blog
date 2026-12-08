@@ -1,6 +1,6 @@
 ---
 title: "I ran Keliqo on other people's shop feeds. The products were there, shoppers didn't find them"
-date: 2026-12-09T05:30:00+01:00
+date: 2026-12-11T05:30:00+01:00
 description: "I tested my AI product search Keliqo on 5 public feeds of other online stores. Why shoppers miss products the store has, what I fixed and what I haven't yet."
 tags:
   - keliqo
