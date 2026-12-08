@@ -1,16 +1,18 @@
 {{ define "main" }}
-<div class="wrap post-index">
-  {{- $posts := where site.RegularPages "Section" "posts" -}}
-  {{- $pager := .Paginate $posts -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $pager := .Paginate $posts -}}
+<div class="post-index-band">
   {{- if eq $pager.PageNumber 1 }}
-  <section class="intro">
+  <section class="wrap post-index intro">
     <span class="eyebrow">{{ i18n "blogIntro" }}</span>
     <h1>{{ site.Params.headline }}</h1>
     <p>{{ site.Params.description }}</p>
   </section>
   {{- else }}
-  <div class="list-head"><h1>{{ i18n "posts" }} <span class="muted">· {{ i18n "page" }} {{ $pager.PageNumber }}</span></h1></div>
+  <div class="wrap post-index list-head"><h1>{{ i18n "posts" }} <span class="muted">· {{ i18n "page" }} {{ $pager.PageNumber }}</span></h1></div>
   {{- end }}
+</div>
+<div class="wrap post-index">
   {{ partial "post-list.html" $pager }}
 </div>
 {{ end }}

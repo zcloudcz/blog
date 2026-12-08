@@ -4,17 +4,28 @@
   {{- $titleID := printf "post-%s" (md5 .RelPermalink) }}
   <li>
     <a class="post-row" href="{{ .RelPermalink }}" aria-labelledby="{{ $titleID }}">
-      <p class="meta">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
-        <span class="meta-item"><span class="dot" aria-hidden="true"></span>{{ .ReadingTime }} {{ i18n "minRead" }}</span>
-        {{- range first 1 (.GetTerms "tags") }}
-        <span class="meta-item"><span class="dot" aria-hidden="true"></span>{{ .LinkTitle }}</span>
-        {{- end }}
-      </p>
-      <h2 id="{{ $titleID }}">{{ .Title }}</h2>
-      {{- with .Description | default .Summary }}
-      <p class="excerpt">{{ . | plainify }}</p>
+      {{- with .Resources.GetMatch "cover.png" }}
+      {{- $small := .Resize "480x webp" }}
+      {{- $large := .Resize "960x webp" }}
+      <img class="post-row-thumb" src="{{ $small.RelPermalink }}"
+           srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w"
+           sizes="(max-width: 560px) calc(100vw - 36px), (max-width: 640px) calc(100vw - 48px), 260px"
+           width="{{ $small.Width }}" height="{{ $small.Height }}"
+           loading="lazy" decoding="async" alt="" aria-hidden="true">
       {{- end }}
+      <div class="post-row-body">
+        <p class="meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+          <span class="meta-item"><span class="dot" aria-hidden="true"></span>{{ .ReadingTime }} {{ i18n "minRead" }}</span>
+          {{- range first 1 (.GetTerms "tags") }}
+          <span class="pill">{{ .LinkTitle }}</span>
+          {{- end }}
+        </p>
+        <h2 id="{{ $titleID }}">{{ .Title }}</h2>
+        {{- with .Description | default .Summary }}
+        <p class="excerpt">{{ . | plainify }}</p>
+        {{- end }}
+      </div>
     </a>
   </li>
   {{- end }}
