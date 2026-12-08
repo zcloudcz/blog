@@ -11,7 +11,6 @@ S2. 24. 11. **Klient chtěl chatbota, postavil jsem Keliqo** (proč ne hotová s
 S3. 1. 12. **Školení Petra Ludwiga: nejlépe utracené peníze letos** (dvě hodiny praktických ukázek, potvrzení směru). Potřebuje podklady od Martina. `#ai-agents`
 S4. 8. 12. **Proč do svých aplikací nelezu**: MCP a API místo klikání (Fakvio, zDrive, Keliqo, Jay). `#mcp #automation`
 S5. 15. 12. **Jay (sojka): messenger, kde si povídají boti** (začátek kvůli NIS2, přínos anonymita a snadní boti oproti Discordu). `#jay #ai-agents`
-S6. **AgentWall: i Anthropic ví, že se AI nedá věřit** (sandbox, oprávnění, schvalování). `#agentwall #ai-security`
 S7. **zDrive: sdílení dokumentu odkazem** bez těžkopádného OneDrive, Google Disku nebo Úschovny. `#zdrive`
 S8. **DeskShare: jedna aplikace na vzdálenou plochu pro všechny OS** místo VNC a TeamVieweru. `#deskshare #open-source`
 S9. **Pořádek v nástrojích**: dev-guide a pravidla infrastruktury, aby agenti i já věděli, kde co běží. `#dev-guide #ai-agents`
@@ -42,7 +41,6 @@ P10. **Migrace z Fakturoidu, iDokladu a Pohody za jeden den**: 15 PR agentů, a 
 5. **AgenticTeam: Kanban s AI rolemi** (analytik, developer, reviewer, tester, ops) a pasti z drainu 20+ karet. `#ai-agents #workflow`
 6. **Tracker místo GitHub Projects**: stavový automat v SQLite a karta, která se posune jen s důkazem, ne s tvrzením agenta. `#ai-agents #mcp`
 7. **Který model co dělá**: Sonnet implementuje, Opus, Codex a hydra reviewují, a proč se drahé review šetří na auth, data a migrace. `#llm #code-review`
-8. **AgentWall: AI agent navrhuje, firma rozhoduje**: proč agenti potřebují vrstvu pro pravidla, schvalování a audit. `#ai-agents #security`
 9. **Fakturace ovládaná AI agentem přes MCP**: zkušenost z Fakvia. `#mcp #saas`
 10. **Klon vlastního hlasu**: XTTS, RVC, Seed-VC a Piper proti ElevenLabs, co fungovalo a co ne. `#ai #voice`
 11. **Lokální AI na NPU**: Whisper pro češtinu na AMD Ryzen AI Max+ přes Lemonade místo Ollamy. `#ai #local-ai`

@@ -48,9 +48,31 @@ Rules (enforced by `node scripts/check-content.mjs` in CI):
 - `title`, `date`, `description`, `tags` present, description max 170 chars
 - no em dash (U+2014) anywhere: use comma, colon or period
 
-A future `date` = scheduled post: merged now, published by the daily build on that day.
-
 Editorial workflow for the AI agent (topics, approval, LinkedIn): see `editorial/WRITING-GUIDE.md`, `editorial/backlog.md` and `editorial/linkedin-plan.md`.
+
+## Plánované články a náhled
+
+Článek s budoucím `date` je po nasazení dostupný přes přímý odkaz. Použij název složky v `content/posts/` jako `<slug>`.
+
+- Česky `https://blog.zcloud.cz/preview/<slug>/`
+- Anglicky `https://blog.zcloud.cz/en/preview/<slug>/`
+
+Náhled zobrazuje datum vydání a má pokyn `noindex, nofollow`. Do vydání se článek neobjeví ve výpisech, štítcích, RSS, mapě webu, `llms.txt` ani ve vyhledávání. Odkaz může otevřít kdokoli, kdo ho zná.
+
+Datum vyhodnocuje `scripts/build-site.py` podle údajů z Huga. Pro sestavení vytvoří dočasnou konfiguraci s URL a aliasy pro oba jazyky, protože Hugo neumí podmínit adresu v cascade datem. Čas sestavení je stejný pro volbu adresy i šablony. Při prvním nasazení v čase `date` nebo později, obvykle po denním sestavení v 05:00 UTC, článek přejde na běžnou adresu a původní odkaz přesměruje na vydaný článek.
+
+## GEO a SEO (povinné)
+
+Blog musí být čitelný pro vyhledávače i AI asistenty (ChatGPT, Claude, Perplexity, Google AI). Tyto věci se nesmí rozbít, kontroluj je po každé změně šablon:
+
+- `<html lang>` podle jazyka (`cs-CZ`, `en-US`), viz `layouts/baseof.html`.
+- Každá stránka má `<meta name="description">` (popis článku, jinak shrnutí, jinak `params.description` jazyka) a `<link rel="canonical">`, viz `layouts/_partials/head.html`.
+- JSON-LD v `layouts/_partials/jsonld.html`: úvodní stránka `WebSite` + `Blog` + `Person` (Martin Zahálka) + `Organization` (ZCLOUD, https://zcloud.cz/, IČO 07783809, Boskovice, CZ); článek `BlogPosting` (headline, datePublished, dateModified, author, publisher, inLanguage, url, description). Skládej jen přes `dict` + `jsonify`, nikdy ručně psaný JSON.
+- `llms.txt` generuje Hugo pro každý jazyk (`/llms.txt`, `/en/llms.txt`, šablona `layouts/home.llms.txt`, výstupní formát `llms` v `hugo.toml`). Obsahuje název, shrnutí blogu a seznam všech článků s odkazem a popisem. Nový článek se tam objeví sám, stačí vyplněný `description`.
+- `robots.txt` (`layouts/robots.txt`) odkazuje na `sitemap.xml` a nesmí blokovat AI crawlery (GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended).
+- Žádná dlouhá pomlčka (U+2014) v šablonách ani ve vygenerovaném HTML, XML a TXT (hlídá CI).
+
+Rychlá kontrola po buildu: `public/index.html` a `public/en/index.html` mají `lang`, description, canonical a JSON-LD, který projde `json.loads`; existují `public/llms.txt`, `public/en/llms.txt` a `public/robots.txt` se `Sitemap:`.
 
 ## Cover images
 
@@ -67,7 +89,7 @@ A hand-made or AI image works too: save it as `cover.png` at 1200x630. Hugo make
 
 ```bash
 node scripts/check-content.mjs
-hugo server --buildFuture        # live preview, search not available
-# full build with search:
-hugo --minify --gc && npx pagefind@1.6.0 --site public && python3 -m http.server -d public 8080
+TZ=Europe/Prague python3 scripts/build-site.py
+npx --yes pagefind@1.6.0 --site public
+python3 -m http.server -d public 8080
 ```

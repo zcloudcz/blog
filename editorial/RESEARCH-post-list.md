@@ -1,0 +1,16 @@
+# Výpis článků zcloud.cz
+
+Referenční stránky jsem otevřel v headless Chromiu při šířkách 1440 a 390 px. Rozměry jsou orientační, podle prvních položek a zalomení textu.
+
+| Zdroj | 1440 px | 390 px | Navigace archivem |
+| --- | --- | --- | --- |
+| [Overreacted](https://overreacted.io/) | Jeden sloupec široký 632 px. Položky 116 až 144 px, mezera 32 px, titulky 28 px, datum pod titulkem, krátká anotace. Bez náhledů a linek. | Sloupec 350 px, titulky zůstávají na 28 px a častěji se zalamují. | Celý seznam na jedné stránce. |
+| [Tailwind CSS](https://tailwindcss.com/blog) | Datum v levém sloupci, titulek 16 px a třířádkový úryvek vpravo. Bez náhledů, jemné vodorovné linky, začátky prvních řádků přibližně po 225 px. | Datum nad titulkem, úryvek zůstává na třech řádcích. První dvě položky začínají přibližně 265 px od sebe. | Celý seznam s odkazem „Read more“ u položek. |
+| [Paco](https://paco.me/writing) | Rok vlevo od skupiny, den a měsíc vpravo od titulku. Řádky kolem 54 px, titulky 16 px a tenké linky. Bez anotací a obrázků. | Krátké řádky 54 px, při zalomení titulku 82 px. Datum má vlastní místo. | Archiv po letech na jedné stránce. |
+| [Dave Rupert](https://daverupert.com/) | Textové položky kolem 99 px s mezerami 24 px. Titulek 21 px, pod ním datum a případné štítky. Bez anotací a náhledů. | Titulky kolem 19 px, řádky 90 až 118 px, mezery 12 px. | Odkaz na archiv. |
+| [Simon Willison](https://simonwillison.net/) | Jeden hlavní proud, datum jako nadpis skupiny. Titulky delších příspěvků kolem 19 px, linka pod příspěvkem. Texty i vložené obrázky mají proměnlivou délku, měřené příspěvky 255 až 597 px. | Hlavní proud široký 370 px, stejné titulky a proměnlivá výška díky zalomení a obrázkům. | Archiv podle data a typu obsahu. |
+| [Stripe](https://stripe.com/blog) | V hlavním proudu velké titulky 38 px, datum ve vedlejším sloupci, delší anotace a „Read more“. Začátky dvou měřených položek jsou 416 px od sebe. | Datum se přesouvá pod titulek, 38px titulky zabírají více řádků. Položky mohou přesáhnout výšku obrazovky. | Odkazy na úplné výpisy podle kategorie. |
+| [Julia Evans](https://jvns.ca/) | Textový archiv v jednom sloupci o šířce 650 px. Nadpisy témat kolem 21 px seskupují krátké odkazy bez perexů a obrázků. | Postranní odsazení 32 px, delší názvy se zalamují přirozeně. | Všechny položky na jedné stránce, rozdělené podle témat. |
+| [Vercel](https://vercel.com/blog), [Linear](https://linear.app/now), [Anthropic](https://www.anthropic.com/news) | Horní bloky používají vícesloupcové nebo kombinované rozložení. Vercel a Linear dávají náhledům velkou plochu, Anthropic kombinuje hlavní vizuál s textovými bloky. | Položky se skládají pod sebe. První položky Linearu mají přes 340 px, textové položky Anthropic zhruba 104 až 200 px bez metadat. | Vercel a Linear nabízejí načtení dalších položek. |
+
+Pro zcloud volím jeden sloupec bez náhledů a samostatného bloku pro nejnovější článek. Všechny titulky mají stejnou váhu. Datum, doba čtení a první štítek jsou v jednom tlumeném řádku nad titulkem, s možností zalomení na mobilu. Anotace má nejvýše dva viditelné řádky. Jemné linky a svislé mezery oddělují položky. Po deseti článcích zůstává současné stránkování. Obálka zůstává u článku a v metadatech pro sdílení.

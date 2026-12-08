@@ -3,13 +3,14 @@
 <div class="list-head"><h1>{{ .Title }}</h1></div>
 <div id="search" class="search"></div>
 <noscript><p>JavaScript is required for search.</p></noscript>
-<link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-<script src="/pagefind/pagefind-ui.js"></script>
+<link href="{{ "pagefind/pagefind-ui.css" | relURL }}" rel="stylesheet">
+<script src="{{ "pagefind/pagefind-ui.js" | relURL }}"></script>
 <script>
   // Pagefind builds one index per <html lang>, so this page only searches posts in its own language.
   window.addEventListener("DOMContentLoaded", function () {
     var ui = new PagefindUI({
       element: "#search",
+      baseUrl: {{ "" | relURL }},
       showSubResults: true,
       showImages: false,
       resetStyles: false,

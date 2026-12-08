@@ -1,9 +1,10 @@
+{{- if or (ne .Kind "term") (partial "published-pages.html" .Pages) -}}
 <!DOCTYPE html>
-<html lang="{{ site.Language.Lang }}">
+<html lang="{{ site.Language.Locale | default site.Language.Lang }}">
 <head>
 {{ partial "head.html" . }}
 </head>
-<body>
+<body{{ if and .IsPage (gt .Date now) }} data-pagefind-ignore="all"{{ end }}>
 {{ partial "header.html" . }}
 <main class="wrap">
 {{ block "main" . }}{{ end }}
@@ -11,3 +12,4 @@
 {{ partial "footer.html" . }}
 </body>
 </html>
+{{- end }}

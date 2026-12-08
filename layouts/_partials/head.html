@@ -3,6 +3,9 @@
 {{- $image := site.Params.defaultImage -}}
 {{- with .Resources.GetMatch (.Params.image | default "cover.*") }}{{ $image = .Permalink }}{{ end -}}
 <meta charset="utf-8">
+{{- if and .IsPage (gt .Date now) }}
+<meta name="robots" content="noindex, nofollow">
+{{- end }}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
@@ -15,8 +18,8 @@
 {{- $default := .Permalink }}{{ range .AllTranslations }}{{ if eq .Language.Lang "cs" }}{{ $default = .Permalink }}{{ end }}{{ end }}
 <link rel="alternate" hreflang="x-default" href="{{ $default }}">
 {{- end }}
-<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="16x16 32x32 48x48">
+<link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
 {{- with .OutputFormats.Get "rss" }}
 <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
 {{- end }}
@@ -29,7 +32,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="{{ $image }}">
-<link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/inter-latin-wght-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 <meta property="og:locale" content="{{ site.Params.locale }}">
 <meta name="twitter:card" content="summary_large_image">
 {{- if .IsPage }}
@@ -37,21 +40,9 @@
 {{- range .Params.tags }}
 <meta property="article:tag" content="{{ . }}">
 {{- end }}
-<script type="application/ld+json">
-{{- dict
-  "@context" "https://schema.org"
-  "@type" "BlogPosting"
-  "headline" .Title
-  "description" $desc
-  "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
-  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")
-  "inLanguage" .Language.Lang
-  "url" .Permalink
-  "image" $image
-  "author" (dict "@type" "Person" "@id" "https://zahalka.dev/#person" "name" site.Params.author)
-  "publisher" (dict "@id" "https://zcloud.cz/#organization" "@type" "Organization" "name" "zcloud.cz")
-  | jsonify | safeJS }}
-</script>
+{{- end }}
+{{- if or (not .IsPage) (partial "published-pages.html" (slice .)) }}
+{{ partial "jsonld.html" (dict "page" . "desc" $desc "image" $image) }}
 {{- end }}
 {{- $css := resources.Get "main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
