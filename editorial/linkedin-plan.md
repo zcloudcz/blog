@@ -16,14 +16,14 @@ Formát záznamu:
 
 (zatím prázdné, první položky přibudou se schválením prvních článků)
 
-## 2026-12-11 08:00 | keliqo-client-needed-a-chatbot
-- stav: navrženo
+## 2026-12-11 07:00 | keliqo-client-needed-a-chatbot
+- stav: naplánováno v LinkedInu (cs)
 - jazyk: cs (en volitelně)
 - odkaz: https://blog.zcloud.cz/posts/keliqo-client-needed-a-chatbot/
 - text: ~/handoff/2026-12-11-linkedin-keliqo-chatbot.md
 
-## 2026-12-18 08:00 | keliqo-foreign-feeds-test
-- stav: navrženo (přeplánováno z 11. 12.)
+## 2026-12-18 07:00 | keliqo-foreign-feeds-test
+- stav: naplánováno v LinkedInu (cs, přeplánováno z 11. 12.)
 - jazyk: cs (en volitelně)
 - odkaz: https://blog.zcloud.cz/posts/keliqo-foreign-feeds-test/
 - text: ~/handoff/2026-12-08-linkedin-keliqo-blog.md
