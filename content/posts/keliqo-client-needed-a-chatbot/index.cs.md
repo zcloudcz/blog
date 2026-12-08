@@ -24,8 +24,8 @@ Nabídka externí firmy měla měsíční paušál, minimální závazek a dalš
 
 ## Tři jména
 
-Začal jsem s pracovním názvem **AIA**, zkratkou pro AIAsistent. Pak jsem službu přejmenoval na **ZAIA** a přesunul portál na novou doménu. ZAIA vydržela tři dny, než jsem přešel na **Keliqo**.
+Začal jsem s pracovním názvem **AIA**, zkratkou pro AIAsistent. Pak jsem službu přejmenoval na **ZAIA** a přesunul portál na novou doménu. ZAIA vydržela tři dny a pak jsem přešel na **Keliqo**. Důvod byl prostý: oba původní názvy už byly obsazené a dostatečný research jsem si předem neudělal.
 
 Stará doména dostala přesměrování a klient ve svém backendu přejmenoval proměnné s původním názvem.
 
-**Jméno je závislost.** Vyberte ho dřív, než ho nasadíte.
+**Jméno je závislost.** Než ho nasadíte, ověřte, že je volné.
