@@ -24,8 +24,8 @@ The agency quote came with a monthly fee, a minimum commitment, and no price for
 
 ## Three names
 
-I started with **AIA**, short for AIAsistent. I renamed it **ZAIA** and moved the portal to a new domain. That name lasted three days before I switched to **Keliqo**.
+I started with **AIA**, short for AIAsistent. I renamed it **ZAIA** and moved the portal to a new domain. That name lasted three days, then I switched to **Keliqo**. The reason was simple: both earlier names were already taken, and I had not done enough research up front.
 
 The old domain got a redirect, and the client renamed variables in their backend that still used the original name.
 
-**A name is a dependency.** Pick it before you deploy it.
+**A name is a dependency.** Before you deploy it, check that it is free.
