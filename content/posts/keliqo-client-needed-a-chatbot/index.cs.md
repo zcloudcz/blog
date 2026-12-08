@@ -1,6 +1,6 @@
 ---
 title: "Klient chtěl chatbota. Postavil jsem produkt a dvakrát ho přejmenoval"
-date: 2026-11-24T08:00:00+01:00
+date: 2026-12-11T05:30:00+01:00
 description: "Klient potřeboval AI asistenta do appky. Místo drahé zakázky vzniklo Keliqo, AI vyhledávání nad katalogem. A pak přišla sága se jménem a doménou v clientHold."
 tags:
   - keliqo

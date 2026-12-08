@@ -1,6 +1,6 @@
 ---
 title: "A client needed a chatbot. I built a product and renamed it twice"
-date: 2026-11-24T08:00:00+01:00
+date: 2026-12-11T05:30:00+01:00
 description: "A client needed an AI assistant in their app. Instead of a pricey contract I built Keliqo, AI search over a catalog. Then came the naming saga and a clientHold."
 tags:
   - keliqo
