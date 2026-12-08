@@ -26,7 +26,7 @@ P2. **AI agent mi s jistotou ukázal „poslední faktury“. Byly špatně.** M
 P3. **Zelené testy, které nic netestují**: mutační kontrola našla prázdné testy ve 2 ze 4 PR, které prošly review i CI; `dotnet test` navíc umí vrátit 0 i při chybě kompilace. `#testing #ai-agents`
 P4. **Agent provozák smazal měsíc release notes** a jiný agent udělal `git stash` mé rozdělané práce a nevrátil ji. Co od té doby agenti v hlavním checkoutu nesmí. `#ai-agents #git`
 P5. **„Read-only“ review, které samo stageuje změny**: Codex v režimu jen pro čtení udělal `git add`. `#code-review #ai-agents`
-P6. **Dvakrát přejmenovaný produkt za 4 dny**: AIA, ZAIA, Keliqo; doména v clientHold, 301 přesměrování, 17 jazyků webu. `#saas #branding`
+P6. **Dvakrát přejmenovaný produkt za 4 dny**: AIA, ZAIA, Keliqo, 301 přesměrování, 17 jazyků webu. `#saas #branding`
 P7. **Upomínky chodily všem anglicky**: šablony označené `cs` měly anglický text. Drobnost, kterou žádný test nehlídal. `#fakvio #testing`
 P8. **Agenti pod jedním GitHub účtem si nemůžou schválit PR**: review brána je jen procesní a co z toho plyne. `#ai-agents #github`
 P9. **Prompt injection přes katalog e-shopu**: proč MCP posílá agentovi cizí text jen jako vyčištěná pojmenovaná pole. `#ai-security #mcp`
@@ -60,7 +60,7 @@ P10. **Migrace z Fakturoidu, iDokladu a Pohody za jeden den**: 15 PR agentů, a 
 
 20. **Jay: E2E šifrovaný messenger s anonymním přístupem**: notifikace, když server nezná obsah zpráv. `#flutter #security`
 21. **zDrive: vlastní Google Photos**: sync klienti pro 4 platformy a MCP server pro AI. `#flutter #dotnet`
-22. **Rebranding SaaS za víkend**: nová doména v clientHold, 301 přesměrování, Stripe z testu do live. `#saas #stripe`
+22. **Rebranding SaaS za víkend**: nová doména, 301 přesměrování, Stripe z testu do live. `#saas #stripe`
 23. **EET 2.0 očima vývojáře fakturační aplikace**. `#fakturace #legislativa`
 24. **PdfJoin: PDF nástroj, kde soubory neopustí prohlížeč**. `#privacy #web`
 25. **Mobilní hra jako vedlejší projekt**: BeatCastle v Unity 6 a cesta do Google Play. `#unity #gamedev`
