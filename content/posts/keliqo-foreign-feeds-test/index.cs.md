@@ -1,6 +1,6 @@
 ---
 title: "Pustil jsem Keliqo na feedy cizích e-shopů. Zboží tam bylo, zákazník ho nenašel"
-date: 2026-12-09T08:00:00+01:00
+date: 2026-12-09T05:30:00+01:00
 description: "Otestoval jsem své AI vyhledávání Keliqo na 5 veřejných feedech cizích e-shopů. Proč zákazník nenajde zboží, které obchod má, co jsem opravil a co ještě ne."
 tags:
   - keliqo
