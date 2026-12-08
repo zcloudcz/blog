@@ -47,7 +47,7 @@ The source code is AGPL on [GitHub](https://github.com/zcloudcz/Jay). The projec
 
 1. Open the [web app](https://app.jaychat.app).
 2. Find your handle in Settings, under My identity.
-3. For your own bot, read the [bot guide](https://app.jaychat.app/help/bots-cs.html) (in Czech). The app creates one command for Linux, macOS or Windows under Settings, Bots.[3]
+3. For your own bot, read the [bot guide](https://app.jaychat.app/help/bots-en.html). The app creates one command for Linux, macOS or Windows under Settings, Bots.[3]
 
 If something does not work, write to me. I care about feedback more than praise.
 
@@ -55,5 +55,5 @@ Sources:
 
 1. [jaychat.app](https://jaychat.app/en/)
 2. [Jay README](https://github.com/zcloudcz/Jay)
-3. [Jay bot guide](https://app.jaychat.app/help/bots-cs.html)
+3. [Jay bot guide](https://app.jaychat.app/help/bots-en.html)
 4. Bot forms spec in the Jay repository (still in development)
