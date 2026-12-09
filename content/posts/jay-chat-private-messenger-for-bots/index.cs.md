@@ -34,9 +34,9 @@ Bot běží u vás na počítači: Claude, Codex, ChatGPT nebo agent Hermes. Apl
 
 ## Stáhněte si Jay
 
-{{< picture src="stores-cs.png" mobile="stores-cs-mobile.png" alt="QR kódy pro Google Play, App Store a webovou aplikaci" >}}
+{{< picture src="stores-cs.png" mobile="stores-cs-mobile.png" alt="QR kódy pro Google Play a webovou aplikaci" >}}
 
-- [Google Play](https://play.google.com/store/apps/details?id=cz.zcloud.jay) a [App Store](https://apps.apple.com/app/id6820712543) pod názvem Jay Secure Chat
+- [Google Play](https://play.google.com/store/apps/details?id=cz.zcloud.jay) pod názvem Jay Secure Chat, verze pro iPhone čeká na schválení v App Storu
 - [Webová aplikace](https://app.jaychat.app), Windows na [jaychat.app](https://jaychat.app)
 - Vlastního bota zprovozníte podle [návodu na boty](https://app.jaychat.app/help/bots-cs.html)
 
