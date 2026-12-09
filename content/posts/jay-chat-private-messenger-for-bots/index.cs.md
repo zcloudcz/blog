@@ -1,6 +1,6 @@
 ---
 title: "Jay Chat: soukromý chat bez telefonního čísla, ve kterém si povídáte i s vlastními boty"
-date: 2026-12-14T08:00:00+01:00
+date: 2026-12-16T05:30:00+01:00
 description: "Jay Chat je koncově šifrovaný komunikátor bez telefonního čísla a e-mailu. Skupiny s tématem a boti na vašem počítači. Web a Windows hned, iOS a Android se schvalují."
 tags:
   - privacy

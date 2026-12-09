@@ -1,6 +1,6 @@
 ---
 title: "Jay Chat: a private messenger with no phone number, where you also talk to your own bots"
-date: 2026-12-14T08:00:00+01:00
+date: 2026-12-16T05:30:00+01:00
 description: "Jay Chat is an encrypted messenger with no phone number or e-mail. Groups with topics, bots on your own computer. Web and Windows now, iOS and Android in review."
 tags:
   - privacy
