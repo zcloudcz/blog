@@ -27,3 +27,9 @@ Formát záznamu:
 - jazyk: cs (en volitelně)
 - odkaz: https://blog.zcloud.cz/posts/keliqo-foreign-feeds-test/
 - text: ~/handoff/2026-12-08-linkedin-keliqo-blog.md
+
+## 2026-12-14 07:00 | ai-agent-workflow
+- stav: naplánováno v LinkedInu (cs, text od Martina)
+- jazyk: cs
+- odkaz: https://blog.zcloud.cz/posts/ai-agent-workflow/
+- text: ~/handoff/2026-12-14-linkedin-ai-agent-workflow.md
