@@ -23,7 +23,7 @@ Formát záznamu:
 - text: ~/handoff/2026-12-11-linkedin-keliqo-chatbot.md
 
 ## 2026-12-18 07:00 | keliqo-foreign-feeds-test
-- stav: naplánováno v LinkedInu (cs, přeplánováno z 11. 12.)
+- stav: ZRUŠENO (Martin 9. 12.: Keliqo jen jednou, článek je draft)
 - jazyk: cs (en volitelně)
 - odkaz: https://blog.zcloud.cz/posts/keliqo-foreign-feeds-test/
 - text: ~/handoff/2026-12-08-linkedin-keliqo-blog.md
@@ -33,3 +33,9 @@ Formát záznamu:
 - jazyk: cs
 - odkaz: https://blog.zcloud.cz/posts/ai-agent-workflow/
 - text: ~/handoff/2026-12-14-linkedin-ai-agent-workflow.md
+
+## 2026-12-16 07:00 | jay-chat-private-messenger-for-bots
+- stav: naplánováno v LinkedInu (cs)
+- jazyk: cs
+- odkaz: https://blog.zcloud.cz/posts/jay-chat-private-messenger-for-bots/
+- text: ~/handoff/2026-12-16-linkedin-jay-chat.md
