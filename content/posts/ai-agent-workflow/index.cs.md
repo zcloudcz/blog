@@ -16,27 +16,31 @@ palette: navy
 
 V srpnu jsem tu popsal [board s AI rolemi](https://blog.zcloud.cz/posts/solo-dev-with-ai-agent-team/). V listopadu jsem ho vypnul. Takhle pracuju dnes.
 
-{{< picture src="workflow-cs.png" mobile="workflow-cs-mobile.png" alt="Schéma: nahoře já a kanály Discord, Jay, hlas a ranní přehled, pod nimi agenti Claude Code, Hermes Dev, Hermes Ops a Codex, cesta jedné změny od zadání po produkci s modely v rolích a čtyřmi místy, kde rozhoduju já, dole společný základ Brain, pull request, Vaultwarden a demo.zcloud.cz a čtyři hranice pro agenty" >}}
+{{< picture src="workflow-cs.png" mobile="workflow-cs-mobile.png" alt="Schéma: nahoře já a kanály Discord a Jay, pod nimi Claude Code, Hermes Dev a Jarvis, Hermes Ops a Codex, cesta jedné změny od zadání po produkci s modely v rolích a místy, kde rozhoduju já, dole společná paměť Brain, pull request a Vaultwarden a hranice pro agenty" >}}
 
 ## Kdo je v týmu
 
 - **Já** zadávám, odpovídám na otázky a schvaluju.
-- **Claude Code** běží na mém počítači a vyvíjí v repozitářích, které tam mám. Na server nikdy nesahá.
-- **Hermes Dev** je agent Hermes od Nous Research na vlastním notebooku. Vyvíjí, otevírá pull requesty a dělá mi asistenta: pošta, kalendář, termíny.
+- **Claude Code** běží na mém počítači. Mám ho na úkoly, které chci řešit sám. Na server nikdy nesahá.
+- **Hermes Dev** běží na vlastním notebooku. Je to [Hermes Agent od Nous Research](https://hermesagent.com/), tedy harness, a model pod ním je Claude s fallbackem na Codex. Vyvíjí a otevírá pull requesty.
+- **Jarvis** je taky Hermes Dev, jen v roli mého osobního asistenta: pošta, kalendář, termíny.
 - **Hermes Ops** je druhý Hermes, běží na produkčním serveru. Spravuje databáze, zálohy a nasazení na server.
-- **Codex** od OpenAI reviduje každou změnu kódu a navrhuje UI.
+- **Codex** od OpenAI reviduje každou změnu kódu a navrhuje UI. Proč UI? Protože Claude je na tom s grafikou asi jako já. Úplně blbě.
 
 ## Jak s nimi mluvím
 
-Claude Code mám po ruce v počítači. Hermesům píšu do Discordu, kde má každé téma vlastní kanál. Oba mám i jako kontakty v [Jay](https://blog.zcloud.cz/posts/jay-chat-private-messenger-for-bots/), svém šifrovaném messengeru, a máme tam společnou skupinu. Nebo to řeknu telefonu: zkratka Jarvis pošle větu Hermesovi a přehraje mi odpověď.
-
-Každý pracovní den v 7:30 dostanu ranní přehled: co potřebuje mě a co se stalo v noci. Návrhy designu schvaluju na demo.zcloud.cz, kód jako pull request.
+Hermesům píšu do Discordu, kde má každé téma vlastní kanál, nebo do [Jay](https://blog.zcloud.cz/posts/jay-chat-private-messenger-for-bots/). Každý pracovní den v 7:30 dostanu ranní přehled: co potřebuje mě a co se stalo v noci. Kód schvaluju jako pull request.
 
 ## Co si pamatují
 
-Společná paměť se jmenuje Brain: poznámky v Markdownu v gitu. Každý stroj má vlastní kopii a zhruba každých pět minut ji synchronizuje.
+Společná paměť se jmenuje Brain: poznámky v Markdownu v gitu. Každý stroj má vlastní kopii, zhruba každých pět minut ji synchronizuje a lokálně ji převádí na vektory. Agenti v ní tak hledají podle významu, ne jen podle slov.
 
-Agenti čtou všechno, ale zapisují jen na konec denního inboxu. V 6:45 Hermes Dev inbox roztřídí do témat. Rozpory neřeší sám, sepíše je a rozhodnu já. Agent, který četl web, poštu nebo cizí pull request, nesmí zapsat jinam než do inboxu, aby mi cizí text neotrávil paměť. Nic se nemaže, jen archivuje. V noci další úloha porovná fakta v Brainu se skutečností.
+- **Číst** smí agenti všechno.
+- **Zapisovat** smí jen na konec denního inboxu.
+- **V 6:45** Hermes Dev inbox roztřídí do témat. Rozpory neřeší sám, sepíše je a rozhodnu já.
+- **Cizí text** paměť neotráví: agent, který četl web, poštu nebo cizí pull request, nesmí zapsat jinam než do inboxu.
+- **Nic se nemaže**, jen archivuje.
+- **V noci** další úloha porovná fakta v Brainu se skutečností.
 
 ## Cesta jedné změny
 
@@ -46,7 +50,7 @@ Agenti čtou všechno, ale zapisují jen na konec denního inboxu. V 6:45 Hermes
 2. **Brief.** Zadání s kritérii, která jdou otestovat. Bez briefu se nevyvíjí.
 3. **Vývoj.** Opus na složité věci, Sonnet na rutinu, každý úkol ve vlastní větvi. Nejdřív testy, které musí spadnout, pak kód.
 4. **Review.** Codex, tedy vždy jiný model než autor. Kontroluje proti briefu, ne jen diff. Když Codex neběží, práce stojí.
-5. **Ověření.** Dělá ho agent, který úkol vede, ne autor kódu. Ke každému kritériu přiloží důkaz. Testovací prostředí nemám: [Fakvio](https://fakvio.cz) a [Keliqo](https://keliqo.com) se ověřují na kopii produkčních dat na notebooku Hermese Dev a po nasazení krátkým testem naživo.
+5. **Ověření.** Dělá ho agent, který úkol vede, ne autor kódu. Ke každému kritériu přiloží důkaz.
 6. **Schválení.** Merge je na moje slovo. Do produkce jde změna až po větě „release až do prod“.
 
 ## Co agenti nesmí
