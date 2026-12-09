@@ -16,7 +16,7 @@ palette: navy
 
 In August I wrote here about [a board with AI roles](https://blog.zcloud.cz/en/posts/solo-dev-with-ai-agent-team/). In November I switched it off. This is how I work today.
 
-{{< picture src="workflow-en.png" mobile="workflow-en-mobile.png" alt="Diagram: me and the channels Discord and Jay at the top, below them Claude Code, Hermes Dev and Jarvis, Hermes Ops and Codex, the path of one change from request to production with models in their roles and the points where I decide, at the bottom the shared memory Brain, pull request and Vaultwarden and the limits for the agents" >}}
+{{< picture src="workflow-en.png" mobile="workflow-en-mobile.png" alt="Diagram: I give the request via Discord and Jay, then analysis (Fable), brief, development (Opus, Sonnet), review (Codex), my approval and production (Hermes Ops); Claude Code or Hermes Dev leads the task, everyone shares the Brain memory" >}}
 
 ## Who is on the team
 

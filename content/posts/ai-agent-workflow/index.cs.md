@@ -16,7 +16,7 @@ palette: navy
 
 V srpnu jsem tu popsal [board s AI rolemi](https://blog.zcloud.cz/posts/solo-dev-with-ai-agent-team/). V listopadu jsem ho vypnul. Takhle pracuju dnes.
 
-{{< picture src="workflow-cs.png" mobile="workflow-cs-mobile.png" alt="Schéma: nahoře já a kanály Discord a Jay, pod nimi Claude Code, Hermes Dev a Jarvis, Hermes Ops a Codex, cesta jedné změny od zadání po produkci s modely v rolích a místy, kde rozhoduju já, dole společná paměť Brain, pull request a Vaultwarden a hranice pro agenty" >}}
+{{< picture src="workflow-cs.png" mobile="workflow-cs-mobile.png" alt="Schéma: já zadávám přes Discord a Jay, pak analýza (Fable), brief, vývoj (Opus, Sonnet), review (Codex), moje schválení a produkce (Hermes Ops); úkol vede Claude Code nebo Hermes Dev, všichni sdílí paměť Brain" >}}
 
 ## Kdo je v týmu
 
