@@ -16,27 +16,31 @@ palette: navy
 
 In August I wrote here about [a board with AI roles](https://blog.zcloud.cz/en/posts/solo-dev-with-ai-agent-team/). In November I switched it off. This is how I work today.
 
-{{< picture src="workflow-en.png" mobile="workflow-en-mobile.png" alt="Diagram: me and the channels Discord, Jay, voice and the morning summary at the top, below them the agents Claude Code, Hermes Dev, Hermes Ops and Codex, the path of one change from request to production with models in their roles and four points where I decide, at the bottom the shared foundation Brain, pull request, Vaultwarden and demo.zcloud.cz and four limits for the agents" >}}
+{{< picture src="workflow-en.png" mobile="workflow-en-mobile.png" alt="Diagram: me and the channels Discord and Jay at the top, below them Claude Code, Hermes Dev and Jarvis, Hermes Ops and Codex, the path of one change from request to production with models in their roles and the points where I decide, at the bottom the shared memory Brain, pull request and Vaultwarden and the limits for the agents" >}}
 
 ## Who is on the team
 
 - **I** give the requests, answer questions and approve.
-- **Claude Code** runs on my computer and develops in the repositories I keep there. It never touches the server.
-- **Hermes Dev** is a Hermes agent by Nous Research on a laptop of its own. It develops, opens pull requests and acts as my assistant: mail, calendar, deadlines.
+- **Claude Code** runs on my computer. I keep it for the tasks I want to handle myself. It never touches the server.
+- **Hermes Dev** runs on a laptop of its own. It is [Hermes Agent by Nous Research](https://hermesagent.com/), a harness, and the model underneath is Claude with Codex as a fallback. It develops and opens pull requests.
+- **Jarvis** is also Hermes Dev, just in the role of my personal assistant: mail, calendar, deadlines.
 - **Hermes Ops** is a second Hermes, running on the production server. It looks after the databases, the backups and deployment to the server.
-- **Codex** from OpenAI reviews every code change and designs UI.
+- **Codex** from OpenAI reviews every code change and designs UI. Why UI? Because Claude is about as good at graphics as I am. Hopeless.
 
 ## How I talk to them
 
-Claude Code is right there on my computer. To the Hermes agents I write in Discord, where every topic has its own channel. Both are also contacts in [Jay](https://blog.zcloud.cz/en/posts/jay-chat-private-messenger-for-bots/), my encrypted messenger, and we share a group there. Or I say it to my phone: the Jarvis shortcut sends the sentence to Hermes and plays the answer back.
-
-Every working day at 7:30 I get a morning summary: what needs me and what happened overnight. I approve design proposals on demo.zcloud.cz and code as a pull request.
+I write to the Hermes agents in Discord, where every topic has its own channel, or in [Jay](https://blog.zcloud.cz/en/posts/jay-chat-private-messenger-for-bots/). Every working day at 7:30 I get a morning summary: what needs me and what happened overnight. I approve code as a pull request.
 
 ## What they remember
 
-The shared memory is called Brain: Markdown notes in git. Every machine has its own copy and syncs it roughly every five minutes.
+The shared memory is called Brain: Markdown notes in git. Every machine has its own copy, syncs it roughly every five minutes and turns it into vectors locally. So the agents search it by meaning, not just by words.
 
-Agents read everything, but they write only by appending to the daily inbox. At 6:45 Hermes Dev sorts the inbox into topics. It does not settle contradictions itself: it lists them and I decide. An agent that has just read the web, mail or someone else's pull request may not write anywhere but the inbox, so that foreign text cannot poison the memory. Nothing gets deleted, only archived. At night another job compares the facts in Brain with reality.
+- **Read:** agents may read everything.
+- **Write:** only by appending to the daily inbox.
+- **At 6:45** Hermes Dev sorts the inbox into topics. It does not settle contradictions itself: it lists them and I decide.
+- **Foreign text** cannot poison the memory: an agent that has just read the web, mail or someone else's pull request may not write anywhere but the inbox.
+- **Nothing gets deleted**, only archived.
+- **At night** another job compares the facts in Brain with reality.
 
 ## The path of one change
 
@@ -46,7 +50,7 @@ One agent leads the task, Claude Code or Hermes Dev, and hands the roles to mode
 2. **Brief.** The assignment, with criteria that can be tested. No brief, no development.
 3. **Development.** Opus for the complex work, Sonnet for routine, each task in its own branch. First the tests, which have to fail, then the code.
 4. **Review.** Codex, so always a different model than the author. It checks against the brief, not only the diff. If Codex is down, the work stops.
-5. **Verification.** Done by the agent leading the task, not by the author of the code. It attaches evidence for every criterion. I have no test environment: [Fakvio](https://fakvio.cz) and [Keliqo](https://keliqo.com) are verified against a copy of production data on the Hermes Dev laptop, and with a short live test after deployment.
+5. **Verification.** Done by the agent leading the task, not by the author of the code. It attaches evidence for every criterion.
 6. **Approval.** A merge needs my word. A change goes to production only after I say "release až do prod", release all the way to prod.
 
 ## What the agents may not do
