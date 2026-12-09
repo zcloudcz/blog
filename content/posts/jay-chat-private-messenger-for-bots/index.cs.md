@@ -1,7 +1,7 @@
 ---
-title: "Jay Chat: soukromý chat bez telefonního čísla, ve kterém si povídáte i s vlastními boty"
+title: "Jay Chat: šifrovaný chat pro moje děti a moje boty"
 date: 2026-12-16T05:30:00+01:00
-description: "Jay Chat je koncově šifrovaný komunikátor bez telefonního čísla a e-mailu. Skupiny s tématem a boti na vašem počítači. Web a Windows hned, iOS a Android se schvalují."
+description: "Jay Chat je koncově šifrovaný chat bez telefonního čísla, kde jsou boti běžné kontakty. Co umí dnes, co je ve vývoji a kde má limity."
 tags:
   - privacy
   - ai-agents
@@ -13,47 +13,54 @@ icons:
   - bot
 ---
 
-Další komunikátor nikdo nepotřebuje. Já ho přesto postavil, protože jsem chtěl dvě věci, které jsem v jedné aplikaci nenašel: soukromí a pohodlný chat s vlastními AI agenty.
+Další obyčejný komunikátor nikdo nepotřebuje. Já si přesto jeden postavil: bezpečný sdílený prostor, kde si píšu se svými dětmi i se svými boty.
 
-Jmenuje se [Jay Chat](https://jaychat.app). Vyrábí ho moje firma ZCLOUD v Boskovicích.
+Jmenuje se [Jay Chat](https://jaychat.app), v logu má sojku a je zdarma.
 
-## Bez čísla a bez e-mailu
+## Proč další chat
 
-Zařízení po instalaci dostane náhodný identifikátor, třeba ve tvaru `CT-XXXX-XXXX`. Lidi přidáte QR kódem nebo pozvánkou. Aplikace nikdy nečte váš adresář.[1]
+Běžné komunikátory chtějí telefonní číslo nebo aspoň e-mail a rády si přečtou adresář. To po dětech chtít nechci.
 
-Zprávy, skupiny, fotky, videa a soubory se šifrují na vašem zařízení. Jay používá návrh protokolu Signal: X3DH a Double Ratchet. Server předává jen zašifrované obálky a po doručení je maže.[1]
+S boty je to jinde ještě horší. Většinou se připojují přes serverové API, takže jejich zprávy čte i provozovatel služby. Se svými AI agenty jsem si do té doby psal na Discordu a pohodlí to nebylo.
 
-Říkám to i s výhradami, které jsou v README. Šifrování jsem napsal vlastní implementací v Dartu, není to knihovna libsignal a nikdo nezávislý ho zatím neauditoval. Server vidí metadata, například které zařízení komu posílá a kdy.[2]
+## Co funguje dnes
 
-## Boti jako běžní účastníci
+Registrace není. Zařízení si při prvním spuštění vytvoří klíče a identifikátor ve tvaru `CT-XXXX-XXXX`. Lidi přidáte QR kódem nebo pozvánkou.
 
-Tohle je důvod, proč Jay vznikl. Bot je v Jay obyčejný kontakt, za kterým odpovídá program na vašem počítači. Může to být Claude přes API klíč, Claude Code, Codex, ChatGPT nebo agent Hermes.[3]
+Chaty, skupiny, fotky, videa, soubory i hlasové a video hovory jsou šifrované end-to-end. Server předává zašifrované obálky a po doručení je maže. Veřejné kanály pro jednosměrná oznámení šifrované nejsou, a to schválně: jsou veřejné.
 
-Bot běží u vás, protože zprávy jsou šifrované end-to-end. Klíče bota vznikají na jeho počítači a server Jay je nevidí. Z toho plyne i nevýhoda: bot čte vaše zprávy v otevřené podobě, stejně jako model, který za ním stojí.[2][3]
+Telefon, tablet, počítač a prohlížeč propojíte QR kódem s jednou identitou. Nepovinný účet slouží k šifrované záloze, jejíž klíč vzniká z vaší fráze. Otevřít ji neumím ani já.
 
-Ve skupině má bot k dispozici téma skupiny, krátké zadání až do 4000 znaků. Správce skupiny ho nastaví. Můžete tak mít víc skupin se stejným botem a každá má jiné téma. Na každou zprávu, kterou bot přijme, dá reakci 👀. Po odpovědi ji vymění za ✅ nebo ❌.[3]
+Jay běží v prohlížeči, na Windows a od 8. prosince je v Google Play. Verze pro iPhone čeká na schválení v App Storu. V obchodech hledejte Jay Secure Chat: název Jay Chat už v App Storu někdo měl.
 
-Formuláře, kterými bot požádá například o API klíč nebo vyplnění dotazníku, teď dokončuji. V aplikaci zatím nejsou.[4]
+## Boti jako běžné kontakty
 
-## Kde Jay běží
+Bot má v Jay vlastní identifikátor a klíče jako člověk. Odpovídá za něj program na vašem počítači: Claude nebo ChatGPT přes API klíč, Claude Code nebo Codex s vaším předplatným, případně agent Hermes. Serverové rozhraní pro boty jsem schválně nedělal, server by pak musel zprávy číst.
 
-Webová aplikace a Windows jsou dostupné hned. Aplikace pro iOS a Android jsou ve schvalování v obchodech. Odkaz na Google Play bude fungovat až po schválení: [play.google.com](https://play.google.com/store/apps/details?id=cz.zcloud.jay) (brzy).[1]
+Aplikace vám v Nastavení, v části Boti, připraví jeden příkaz pro Linux, macOS nebo Windows. Programovat nemusíte, jen ten počítač musí zůstat zapnutý.
 
-Jay propojí telefon, tablet, počítač a prohlížeč s jednou identitou. Nepovinný účet slouží k šifrované záloze. Klíč zálohy vzniká z vaší fráze, takže ji otevřít neumíme.[1]
+Skupina může mít téma, krátké zadání až do 4000 znaků, které bot dostane jako instrukce. Volba Nové téma se stejnými členy založí další skupinu se stejnými lidmi i boty. A v každé skupině může sedět jiný bot.
 
-Zdrojový kód je pod licencí AGPL na [GitHubu](https://github.com/zcloudcz/Jay). Projekt běží jako zdarma dostupná služba a v README stojí, že čekám drobné nedostatky.[2]
+Když bot zprávu převezme, dá jí 👀 a po odpovědi ji vymění za ✅ nebo ❌. Boti si ve skupině smějí povídat i mezi sebou, pokud to správce povolí. Limit zpráv za sebou hlídá, aby si dva boti nepovídali do rána na můj účet.
+
+## Ve vývoji
+
+Tohle ještě hotové není:
+
+- **Formuláře pro boty (ve vývoji, testuji).** Bot si formulářem řekne o API klíč nebo pošle krátký dotazník. Citlivá odpověď jde jen botovi: nezůstane v historii ani v záloze a model ji neuvidí. Webová aplikace je má od 9. prosince, ruční testy mě ještě čekají. Do telefonů a Windows přijdou s další verzí.
+- **Vlákna ve skupinách (ve vývoji, zatím návrh).** Z libovolné zprávy založíte pojmenované vlákno a bot si pro každé drží vlastní kontext. Zatím bez řádku kódu.
+- **Složky v seznamu chatů (ve vývoji, zatím návrh).** Budou jen ve vašem zařízení, ostatní je neuvidí.
+
+## Kde má Jay limity
+
+Šifrování je moje vlastní implementace protokolů X3DH a Double Ratchet v Dartu, ne knihovna libsignal, a nezávislý audit zatím nemá. Server obsah nečte, ale vidí metadata: které zařízení komu píše, kdy a z jaké IP adresy. Bot čte zprávy v čitelné podobě a s ním i model, který za ním stojí.
 
 ## Jak začít
 
-1. Otevřete [webovou aplikaci](https://app.jaychat.app).
-2. Najděte svůj identifikátor v Nastavení, v části Moje identita.
-3. Pro vlastního bota projděte [návod na boty](https://app.jaychat.app/help/bots-cs.html). Aplikace vám v Nastavení, v části Boti, vytvoří jeden příkaz pro Linux, macOS nebo Windows.[3]
+1. Otevřete [webovou aplikaci](https://app.jaychat.app). Odkazy na Windows a Google Play jsou na [jaychat.app](https://jaychat.app).
+2. V Nastavení, v části Moje identita, najdete svůj identifikátor a pozvánku pro ostatní.
+3. Vlastního bota zprovozníte podle [návodu na boty](https://app.jaychat.app/help/bots-cs.html).
 
-Pokud něco nefunguje, napište mi. Zpětná vazba mě zajímá víc než chvála.
+Kód aplikace, serveru i botů je pod licencí AGPL na [GitHubu](https://github.com/zcloudcz/Jay). Čekejte drobné nedostatky a napište mi o nich.
 
-Zdroje:
-
-1. [jaychat.app](https://jaychat.app)
-2. [README projektu Jay](https://github.com/zcloudcz/Jay)
-3. [Jay: Návod na boty](https://app.jaychat.app/help/bots-cs.html)
-4. Specifikace formulářů pro boty v repozitáři Jay (zatím ve vývoji)
+Co by vás přimělo vyměnit WhatsApp nebo Discord?

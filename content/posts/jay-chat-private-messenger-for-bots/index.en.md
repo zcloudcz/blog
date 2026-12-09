@@ -1,7 +1,7 @@
 ---
-title: "Jay Chat: a private messenger with no phone number, where you also talk to your own bots"
+title: "Jay Chat: one encrypted chat for my kids and my bots"
 date: 2026-12-16T05:30:00+01:00
-description: "Jay Chat is an encrypted messenger with no phone number or e-mail. Groups with topics, bots on your own computer. Web and Windows now, iOS and Android in review."
+description: "Jay Chat is an end-to-end encrypted chat with no phone number, where bots are ordinary contacts. What works today, what is in development, where the limits are."
 tags:
   - privacy
   - ai-agents
@@ -13,47 +13,54 @@ icons:
   - bot
 ---
 
-Nobody needs another messenger. I built one anyway, because I wanted two things I could not find in a single app: privacy, and a comfortable chat with my own AI agents.
+Nobody needs another ordinary messenger. I built one anyway: a safe shared space where I talk to my kids and to my bots.
 
-It is called [Jay Chat](https://jaychat.app/en/). My company ZCLOUD makes it in Boskovice, Czechia.
+It is called [Jay Chat](https://jaychat.app/en/), it has a jay in its logo and it is free.
 
-## No phone number, no e-mail
+## Why another chat
 
-After installation the device gets a random handle, for example `CT-XXXX-XXXX`. You add people by QR code or invite link. The app never reads your address book.[1]
+Ordinary messengers want a phone number, or at least an e-mail, and they like to read your address book. I do not want to ask my kids for any of that.
 
-Messages, groups, photos, videos and files are encrypted on your device. Jay follows the Signal protocol design: X3DH and Double Ratchet. The server only passes on encrypted envelopes and deletes them after delivery.[1]
+For bots it is even worse elsewhere. They usually connect through a server-side API, so the service operator reads their messages too. Until then I talked to my AI agents on Discord, and comfortable it was not.
 
-The README also lists the caveats, and I will repeat them. The encryption is my own Dart implementation, not libsignal, and nobody independent has audited it yet. The server sees metadata, for example which device sends to which device and when.[2]
+## What works today
 
-## Bots as ordinary participants
+There is no sign-up. On first start the device creates its keys and a handle like `CT-XXXX-XXXX`. You add people with a QR code or an invite link.
 
-This is why Jay exists. In Jay a bot is a plain contact, answered by a program on your computer. It can be Claude through an API key, Claude Code, Codex, ChatGPT or the Hermes agent.[3]
+Chats, groups, photos, videos, files and voice and video calls are end-to-end encrypted. The server passes on encrypted envelopes and deletes them after delivery. Public channels for one-way announcements are not encrypted, on purpose: they are public.
 
-The bot runs on your machine because messages are end-to-end encrypted. The bot's keys are created on its computer and the Jay server never sees them. The flip side: the bot reads your messages in plain text, and so does the model behind it.[2][3]
+You link a phone, tablet, computer and browser to one identity with a QR code. The optional account is for an encrypted backup whose key comes from your passphrase. Even I cannot open it.
 
-In a group, the bot can read the group topic, a short brief of up to 4000 characters that a group admin sets. You can keep several groups with the same bot, each with a different topic. The bot reacts to every message it accepts with 👀 and swaps it for ✅ or ❌ after answering.[3]
+Jay runs in the browser, on Windows, and since 8 December on Google Play. The iPhone version is waiting for App Store approval. Look for Jay Secure Chat in the stores: somebody already had the name Jay Chat in the App Store.
 
-Forms, where a bot asks you for an API key or a short questionnaire, are what I am finishing now. They are not in the app yet.[4]
+## Bots as ordinary contacts
 
-## Where Jay runs
+In Jay a bot has its own handle and keys, like a person. A program on your computer answers for it: Claude or ChatGPT through an API key, Claude Code or Codex with your subscription, or the Hermes agent. I skipped a server-side bot API on purpose: the server would have to read the messages.
 
-The web app and Windows are available now. The iOS and Android apps are in store review. The Google Play link starts working after approval: [play.google.com](https://play.google.com/store/apps/details?id=cz.zcloud.jay) (coming soon).[1]
+The app prepares one command for Linux, macOS or Windows under Settings, Bots. No programming needed, but that computer has to stay on.
 
-Jay links phone, tablet, computer and browser to one identity. The optional account is for an encrypted backup. The backup key comes from your passphrase, so we cannot open it.[1]
+A group can have a topic, a short brief of up to 4000 characters that the bot gets as instructions. The option New topic with these members creates another group with the same people and bots. And each group can host a different bot.
 
-The source code is AGPL on [GitHub](https://github.com/zcloudcz/Jay). The project runs as a free service, and the README says to expect rough edges.[2]
+When a bot picks up a message it reacts with 👀, then swaps it for ✅ or ❌ after answering. Bots may also talk to each other in a group if an admin allows it. A cap on consecutive bot messages keeps two bots from chatting until morning on my bill.
+
+## In development
+
+These are not finished yet:
+
+- **Forms for bots (in development, testing).** A bot uses a form to ask for an API key or to send a short questionnaire. A sensitive answer goes to the bot only: it stays out of history and backup, and the model never sees it. The web app has had them since 9 December, manual tests are still ahead. Phones and Windows get them with the next version.
+- **Threads in groups (in development, design only).** You start a named thread from any message and the bot keeps a separate context for each one. Not a line of code yet.
+- **Folders in the chat list (in development, design only).** They will live on your device only, nobody else sees them.
+
+## Where Jay has limits
+
+The encryption is my own Dart implementation of the X3DH and Double Ratchet protocols, not the libsignal library, and it has no independent audit yet. The server does not read content, but it sees metadata: which device writes to which, when and from which IP address. A bot reads messages in plain text, and so does the model behind it.
 
 ## How to start
 
-1. Open the [web app](https://app.jaychat.app).
-2. Find your handle in Settings, under My identity.
-3. For your own bot, read the [bot guide](https://app.jaychat.app/help/bots-en.html). The app creates one command for Linux, macOS or Windows under Settings, Bots.[3]
+1. Open the [web app](https://app.jaychat.app). Links for Windows and Google Play are on [jaychat.app](https://jaychat.app/en/).
+2. Under Settings, My identity, you find your handle and an invite for others.
+3. Set up your own bot with the [bot guide](https://app.jaychat.app/help/bots-en.html).
 
-If something does not work, write to me. I care about feedback more than praise.
+The code of the app, the server and the bots is AGPL on [GitHub](https://github.com/zcloudcz/Jay). Expect rough edges, and tell me about them.
 
-Sources:
-
-1. [jaychat.app](https://jaychat.app/en/)
-2. [Jay README](https://github.com/zcloudcz/Jay)
-3. [Jay bot guide](https://app.jaychat.app/help/bots-en.html)
-4. Bot forms spec in the Jay repository (still in development)
+What would make you switch from WhatsApp or Discord?
