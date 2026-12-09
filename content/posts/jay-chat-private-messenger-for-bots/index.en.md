@@ -34,9 +34,9 @@ The encryption is my own implementation of the Signal protocol and has not had a
 
 ## Get Jay
 
-{{< picture src="stores-en.png" mobile="stores-en-mobile.png" alt="QR codes for Google Play, the App Store and the web app" >}}
+{{< picture src="stores-en.png" mobile="stores-en-mobile.png" alt="QR codes for Google Play and the web app" >}}
 
-- [Google Play](https://play.google.com/store/apps/details?id=cz.zcloud.jay) and the [App Store](https://apps.apple.com/app/id6820712543) as Jay Secure Chat
+- [Google Play](https://play.google.com/store/apps/details?id=cz.zcloud.jay) as Jay Secure Chat, the iPhone version is waiting for App Store review
 - [Web app](https://app.jaychat.app), Windows at [jaychat.app](https://jaychat.app)
 - Set up your own bot with the [bot guide](https://app.jaychat.app/help/bots-en.html)
 
