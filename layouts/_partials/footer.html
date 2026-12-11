@@ -5,6 +5,8 @@
       <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
       · <a href="{{ site.Params.linkedin }}">LinkedIn</a>
       {{- with site.Home.OutputFormats.Get "rss" }} · <a href="{{ .RelPermalink }}">{{ i18n "rss" }}</a>{{ end }}
+      · <a href="{{ site.Params.mainSite }}{{ if eq site.Language.Lang "en" }}/en/privacy/{{ else }}/soukromi/{{ end }}">{{ i18n "privacy" }}</a>
+      · <a href="#" data-cookie-settings>{{ i18n "cookieSettings" }}</a>
     </span>
   </div>
 </footer>

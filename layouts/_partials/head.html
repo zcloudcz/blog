@@ -3,6 +3,7 @@
 {{- $image := site.Params.defaultImage -}}
 {{- with .Resources.GetMatch (.Params.image | default "cover.*") }}{{ $image = .Permalink }}{{ end -}}
 <meta charset="utf-8">
+{{ partial "analytics.html" . }}
 {{- if and .IsPage (gt .Date now) }}
 <meta name="robots" content="noindex, nofollow">
 {{- end }}
@@ -46,3 +47,5 @@
 {{- end }}
 {{- $css := resources.Get "main.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+{{- $consentCss := resources.Get "consent.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ $consentCss.RelPermalink }}" integrity="{{ $consentCss.Data.Integrity }}">

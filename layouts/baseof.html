@@ -10,6 +10,8 @@
 {{ block "main" . }}{{ end }}
 </main>
 {{ partial "footer.html" . }}
+{{- $consentJs := resources.Get "consent.js" | minify | fingerprint }}
+<script src="{{ $consentJs.RelPermalink }}" integrity="{{ $consentJs.Data.Integrity }}" defer data-privacy-cs="https://zcloud.cz/soukromi/" data-privacy-en="https://zcloud.cz/en/privacy/"></script>
 </body>
 </html>
 {{- end }}
