@@ -1,6 +1,6 @@
 ---
 title: "Jay Chat: šifrovaný chat pro moje děti a moje boty"
-date: 2026-12-11T05:30:00+01:00
+date: 2026-12-16T05:30:00+01:00
 description: "Jay Chat je šifrovaný chat bez telefonního čísla a bez registrace, kde jsou boti běžné kontakty. Proč vznikl, co umí a kde si ho stáhnout."
 tags:
   - privacy
