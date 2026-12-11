@@ -1,0 +1,38 @@
+/* Cookie consent banner (consent.js). Brand: navy #0b2545, blue #1e5aa8, coral focus #ff7043. */
+.cc-banner {
+  position: fixed;
+  z-index: 1000;
+  left: 1rem;
+  bottom: 1rem;
+  box-sizing: border-box;
+  width: min(24rem, calc(100% - 2rem));
+  padding: 1rem 1.1rem;
+  background: #fff;
+  color: #0b2545;
+  border: 1px solid #dde4ee;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(11, 37, 69, .06), 0 12px 32px rgba(11, 37, 69, .16);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.cc-banner[hidden] { display: none; }
+.cc-banner p { margin: 0 0 .8rem; color: inherit; font-size: inherit; }
+.cc-banner a { color: #1e5aa8; text-decoration: underline; }
+.cc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.cc-btn {
+  min-height: 2.5rem;
+  padding: .45rem .75rem;
+  border: 1px solid #0b2545;
+  border-radius: 8px;
+  background: #0b2545;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cc-btn:hover { background: #1e5aa8; border-color: #1e5aa8; }
+.cc-btn:focus-visible { outline: 2px solid #ff7043; outline-offset: 2px; }
+@media (max-width: 480px) {
+  .cc-banner { left: .5rem; bottom: .5rem; width: calc(100% - 1rem); }
+}
+@media print { .cc-banner { display: none; } }
