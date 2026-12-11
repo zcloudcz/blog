@@ -1,6 +1,6 @@
 ---
 title: "Od zadání po produkci: jak dnes pracuju s AI agenty"
-date: 2026-12-11T05:30:00+01:00
+date: 2026-12-14T05:30:00+01:00
 description: "Kdo je v mém týmu AI agentů, jak s nimi mluvím, co si pamatují, jak jde změna od zadání do produkce a co agenti nesmí."
 tags:
   - ai-agents

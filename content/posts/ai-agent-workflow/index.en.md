@@ -1,6 +1,6 @@
 ---
 title: "From request to production: how I work with AI agents today"
-date: 2026-12-11T05:30:00+01:00
+date: 2026-12-14T05:30:00+01:00
 description: "Who is on my team of AI agents, how I talk to them, what they remember, how a change gets from request to production and what the agents may not do."
 tags:
   - ai-agents
