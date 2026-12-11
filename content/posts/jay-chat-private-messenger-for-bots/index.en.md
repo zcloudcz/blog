@@ -1,6 +1,6 @@
 ---
 title: "Jay Chat: one encrypted chat for my kids and my bots"
-date: 2026-12-16T05:30:00+01:00
+date: 2026-12-11T05:30:00+01:00
 description: "Jay Chat is an encrypted chat with no phone number and no sign-up, where bots are ordinary contacts. Why I built it, what it does and where to get it."
 tags:
   - privacy
