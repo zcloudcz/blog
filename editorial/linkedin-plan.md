@@ -28,13 +28,13 @@ Formát záznamu:
 - odkaz: https://blog.zcloud.cz/posts/keliqo-foreign-feeds-test/
 - text: ~/handoff/2026-12-08-linkedin-keliqo-blog.md
 
-## 2026-12-14 07:00 | ai-agent-workflow
+## 2026-12-16 07:00 | ai-agent-workflow
 - stav: naplánováno v LinkedInu (cs, text od Martina)
 - jazyk: cs
 - odkaz: https://blog.zcloud.cz/posts/ai-agent-workflow/
 - text: ~/handoff/2026-12-14-linkedin-ai-agent-workflow.md
 
-## 2026-12-16 07:00 | jay-chat-private-messenger-for-bots
+## 2026-12-18 07:00 | jay-chat-private-messenger-for-bots
 - stav: naplánováno v LinkedInu (cs)
 - jazyk: cs
 - odkaz: https://blog.zcloud.cz/posts/jay-chat-private-messenger-for-bots/
