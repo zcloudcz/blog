@@ -55,7 +55,7 @@ Další krok dělá vždycky jiný model než ten předchozí.
 
 ## Společná paměť
 
-Brain jsou poznámky v Markdownu v gitu. Každý stroj má vlastní kopii a lokálně ji převádí na vektory, takže agenti hledají podle významu, ne jen podle slov.
+Second Brain v gitu. Každý stroj má vlastní kopii a lokálně ji převádí na vektory, takže agenti hledají podle významu, ne jen podle slov.
 
 - **Číst** smí všichni všechno.
 - **Zapisovat** smí jen na konec denního inboxu.
