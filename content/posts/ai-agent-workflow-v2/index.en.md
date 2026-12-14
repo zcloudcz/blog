@@ -6,7 +6,7 @@ tags:
   - ai-agents
   - workflow
   - devops
-image: cover.png
+image: cover-en.png
 icon: workflow
 icons:
   - bot
@@ -16,7 +16,6 @@ palette: navy
 
 In August I wrote here that I work alone with [a team of AI agents](https://blog.zcloud.cz/en/posts/solo-dev-with-ai-agent-team/). People come and go, and so do bots 🙂 It turns out I don't really need a whole team of agents. Splitting the work well is enough.
 
-{{< picture src="workflow-en.png" mobile="workflow-en-mobile.png" alt="Diagram: I give the request via Discord and Jay, then analysis, brief, development, review, my approval and production; everyone shares the Brain memory" >}}
 
 ## Who is on the team
 
@@ -66,7 +65,7 @@ A Second Brain in git. Every machine has its own copy and turns it into vectors 
 - **The production database** is touched only by Hermes Ops.
 - **No merge without review.** Merging goes only through a script that refuses without a passed review.
 - **Credentials:** each has its own and sees only what I give it.
-- **DNS, payments and mail to an unknown address** wait for my OK.
+- **DNS and mail to an unknown address** wait for my OK.
 
 ## How we talk
 

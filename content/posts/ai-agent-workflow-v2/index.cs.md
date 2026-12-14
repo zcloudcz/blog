@@ -16,7 +16,6 @@ palette: navy
 
 V srpnu jsem tu psal, že dělám sám s [týmem AI agentů](https://blog.zcloud.cz/posts/solo-dev-with-ai-agent-team/). Lidi přichází a odchází, boti vlastně taky 🙂 Zjistil jsem, že celý tým agentů není až tak potřeba. Stačí dobře rozdělit práci.
 
-{{< picture src="workflow-cs.png" mobile="workflow-cs-mobile.png" alt="Schéma: já zadávám přes Discord a Jay, pak analýza, brief, vývoj, review, moje schválení a produkce; všichni sdílí paměť Brain" >}}
 
 ## Kdo je v týmu
 
@@ -66,7 +65,7 @@ Second Brain v gitu. Každý stroj má vlastní kopii a lokálně ji převádí 
 - **Na produkční databázi** sahá jen Hermes Ops.
 - **Žádný merge bez review.** Merguje se jen přes skript, který bez úspěšného review odmítne.
 - **Přístupové údaje** má každý vlastní a vidí jen to, co mu dám.
-- **DNS, platby a pošta na neznámou adresu** čekají na moje OK.
+- **DNS a pošta na neznámou adresu** čekají na moje OK.
 
 ## Jak spolu mluvíme
 
