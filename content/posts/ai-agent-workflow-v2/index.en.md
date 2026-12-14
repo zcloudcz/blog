@@ -55,7 +55,7 @@ The next step is always done by a different model than the previous one.
 
 ## Shared memory
 
-Brain is Markdown notes in git. Every machine has its own copy and turns it into vectors locally, so agents search by meaning, not just by words.
+A Second Brain in git. Every machine has its own copy and turns it into vectors locally, so agents search by meaning, not just by words.
 
 - **Reading:** everyone may read everything.
 - **Writing:** only to the end of the daily inbox.
