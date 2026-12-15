@@ -39,7 +39,7 @@ Runs on my laptop. I use it for things I want to do myself, more personally. It 
 Analyst, developer and reviewer are not separate agents. They are skills, procedures an agent loads depending on what it is doing. The work then goes to models:
 
 - **Fable and Astra** do analysis and code review.
-- **Sol, Opus and Sonnet** do the heavy lifting.
+- **Opus and Sonnet** do the heavy lifting.
 - **Codex** from OpenAI checks every code change and designs the UI. Why UI? Because Claude is about as good at graphics as I am. Hopeless.
 
 The next step is always done by a different model than the previous one.

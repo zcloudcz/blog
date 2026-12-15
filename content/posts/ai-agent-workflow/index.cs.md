@@ -39,7 +39,7 @@ Běží na mém notebooku. Mám ho na věci, které chci dělat sám, víc osobn
 Analytik, vývojář ani recenzent nejsou samostatní agenti. Jsou to skilly, tedy postupy, které si agent načte podle toho, co zrovna dělá. Práci pak rozdává modelům:
 
 - **Fable a Astra** dělají analýzu a code review.
-- **Sol, Opus a Sonnet** dělají tu největší práci.
+- **Opus a Sonnet** dělají tu největší práci.
 - **Codex** od OpenAI kontroluje každou změnu kódu a navrhuje UI. Proč UI? Protože Claude je na tom s grafikou asi jako já. Úplně blbě.
 
 Další krok dělá vždycky jiný model než ten předchozí.
