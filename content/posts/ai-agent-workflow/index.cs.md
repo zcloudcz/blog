@@ -52,6 +52,12 @@ Další krok dělá vždycky jiný model než ten předchozí.
 4. **Review.** Proti briefu, ne jen nad diffem.
 5. **Schválení.** Merge je na moje slovo. Do produkce jde změna až po větě „release až do prod“.
 
+## Ověření, noc a dlouhá práce
+
+- **Ověření.** Review kódu nestačí. Větší změny se testují na kopii produkčních dat a agent si výsledek sám proklikne v prohlížeči.
+- **Noční směna.** V noci agenti procházejí aktualizace knihoven, pouští na ně testy a chystají podklady. Nic nemergují ani nenasazují, ráno to mám v přehledu.
+- **Dlouhá práce.** Když se agentovi zaplní kontext, sepíše si předávku a pokračuje v novém okně. S čistou hlavou, ale ne od nuly.
+
 ## Společná paměť
 
 Second Brain v gitu. Každý stroj má vlastní kopii a lokálně ji převádí na vektory, takže agenti hledají podle významu, ne jen podle slov.
@@ -59,6 +65,7 @@ Second Brain v gitu. Každý stroj má vlastní kopii a lokálně ji převádí 
 - **Číst** smí všichni všechno.
 - **Zapisovat** smí jen na konec denního inboxu.
 - **Jednou denně** se nové znalosti konsolidují. Rozpory nerozhoduje agent, ale já.
+- **Z chyby pravidlo.** Když se agent splete, neopravuju to jen v chatu. Oprava se zapíše do jeho skillu, takže to příště udělá správně.
 
 ## Co agenti nesmí
 

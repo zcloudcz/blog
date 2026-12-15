@@ -52,6 +52,12 @@ The next step is always done by a different model than the previous one.
 4. **Review.** Against the brief, not just the diff.
 5. **Approval.** Merging is my call. A change goes to production only after I say "release all the way to prod".
 
+## Verification, nights and long runs
+
+- **Verification.** Code review is not enough. Bigger changes are tested on a copy of production data and the agent clicks through the result in a browser itself.
+- **Night shift.** At night the agents go through library updates, run the tests on them and prepare briefs. They never merge or deploy, I get it all in the morning overview.
+- **Long runs.** When an agent's context fills up, it writes itself a handoff and carries on in a fresh window. With a clear head, but not from scratch.
+
 ## Shared memory
 
 A Second Brain in git. Every machine has its own copy and turns it into vectors locally, so agents search by meaning, not just by words.
@@ -59,6 +65,7 @@ A Second Brain in git. Every machine has its own copy and turns it into vectors 
 - **Reading:** everyone may read everything.
 - **Writing:** only to the end of the daily inbox.
 - **Once a day** new knowledge gets consolidated. Conflicts are decided by me, not by an agent.
+- **A mistake becomes a rule.** When an agent gets something wrong, I do not just fix it in the chat. The fix goes into its skill, so next time it gets it right.
 
 ## What the agents may not do
 
