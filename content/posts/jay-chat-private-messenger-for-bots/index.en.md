@@ -1,7 +1,7 @@
 ---
-title: "Jay Chat: one encrypted chat for my kids and my bots"
+title: "Jay Secure Chat: one encrypted chat for my kids and my bots"
 date: 2026-12-18T05:30:00+01:00
-description: "Jay Chat is an encrypted chat with no phone number and no sign-up, where bots are ordinary contacts. Why I built it, what it does and where to get it."
+description: "Jay Secure Chat is an encrypted chat with no phone number and no sign-up, where bots are ordinary contacts. Why I built it, what it does and where to get it."
 tags:
   - privacy
   - ai-agents
@@ -13,7 +13,7 @@ icons:
   - bot
 ---
 
-Nobody needs another ordinary messenger. I built one anyway: a safe shared space where I talk to my kids and to my bots. It is called [Jay Chat](https://jaychat.app) and it is free.
+Nobody needs another ordinary messenger. I built one anyway: a safe shared space where I talk to my kids and to my bots. It is called [Jay Secure Chat](https://jaychat.app) and it is free.
 
 {{< picture src="why-en.png" mobile="why-en-mobile.png" alt="Why I built Jay: for kids with no sign-up, easy for bots, out of Discord, truly secure" >}}
 
