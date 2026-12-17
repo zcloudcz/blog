@@ -1,7 +1,7 @@
 ---
-title: "Jay Chat: šifrovaný chat pro moje děti a moje boty"
+title: "Jay Secure Chat: šifrovaný chat pro moje děti a moje boty"
 date: 2026-12-18T05:30:00+01:00
-description: "Jay Chat je šifrovaný chat bez telefonního čísla a bez registrace, kde jsou boti běžné kontakty. Proč vznikl, co umí a kde si ho stáhnout."
+description: "Jay Secure Chat je šifrovaný chat bez telefonního čísla a bez registrace, kde jsou boti běžné kontakty. Proč vznikl, co umí a kde si ho stáhnout."
 tags:
   - privacy
   - ai-agents
@@ -13,7 +13,7 @@ icons:
   - bot
 ---
 
-Další obyčejný komunikátor nikdo nepotřebuje. Já si přesto jeden postavil: bezpečný sdílený prostor, kde si píšu se svými dětmi i se svými boty. Jmenuje se [Jay Chat](https://jaychat.app) a je zdarma.
+Další obyčejný komunikátor nikdo nepotřebuje. Já si přesto jeden postavil: bezpečný sdílený prostor, kde si píšu se svými dětmi i se svými boty. Jmenuje se [Jay Secure Chat](https://jaychat.app) a je zdarma.
 
 {{< picture src="why-cs.png" mobile="why-cs-mobile.png" alt="Proč jsem postavil Jay: pro děti bez registrace, snadno pro boty, pryč z Discordu, opravdu zabezpečené" >}}
 
